@@ -109,7 +109,7 @@ function gd {
 #
 #   If a range argument is given, it will show the changes between the commits.
 function gdw {
-  git -c core.pager=delta diff --ignore-all-space ${@-HEAD}
+  git -c core.pager='delta --wrap-max-lines unlimited' diff --ignore-all-space ${@-HEAD}
 }
 
 # Wrapper around the commit_format gem
