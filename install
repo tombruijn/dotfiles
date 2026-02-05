@@ -63,6 +63,7 @@ for file in ./powerline-fonts/Meslo/*.otf; do
   cp -f "$file" "$HOME/Library/Fonts/"
 done
 
+git config --global core.excludesfile "$(pwd)/git/.gitignore_global"
 git config --global include.path "$(pwd)/git/extra.gitconfig"
 
 if [ -n "$GPG_SIGNING_KEY" ]; then
