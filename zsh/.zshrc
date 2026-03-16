@@ -33,3 +33,13 @@ source "$ZSH_DIR/termsupport.zsh"
 # Load FZF
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_COMMAND='rg --files --hidden'
+
+KIEX_HOME="$HOME/.kiex"
+test -s "$KIEX_HOME/scripts/kiex" && source "$KIEX_HOME/scripts/kiex"
+
+# bun completions
+[ -s "/Users/tombruijn/.bun/_bun" ] && source "/Users/tombruijn/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

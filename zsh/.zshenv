@@ -12,8 +12,12 @@ export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
 # asfd version manager
 export ASDF_DATA_DIR="$HOME/.asdf"
 export PATH="$ASDF_DATA_DIR/shims:$PATH"
+# Bun
+export PATH="$HOME/.bun/bin:$PATH"
+
 # My helpers
 export PATH="$HOME/.bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Configure GPG
 export GPG_TTY=$(tty)
