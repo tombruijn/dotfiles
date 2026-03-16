@@ -44,7 +44,9 @@ ln -nfs "$(pwd)/.ripgreprc" "$XDG_CONFIG_HOME/ripgrep/.ripgreprc"
 mkdir -p "$XDG_CONFIG_HOME/bat"
 ln -nfs "$(pwd)/bat/config" "$XDG_CONFIG_HOME/bat/config"
 ln -nfs "$HOME/Library/Mobile Documents/com~apple~CloudDocs/vim/vim/spell" "$HOME/.vim/spell"
+mkdir -p "$HOME/.local/share/nvim"
 ln -nfs "$HOME/Library/Mobile Documents/com~apple~CloudDocs/vim/neovim/spell" "$HOME/.local/share/nvim/spell"
+mkdir -p "$XDG_CONFIG_HOME/harper-ls"
 ln -nfs "$HOME/Library/Mobile Documents/com~apple~CloudDocs/vim/harper-ls/dictionary.txt" "$XDG_CONFIG_HOME/harper-ls/dictionary.txt"
 mkdir -p "$HOME/.VIM_UNDO_FILES"
 
@@ -57,11 +59,6 @@ ln -nfs "$(pwd)/config.ctags" "$HOME/.ctags.d/config.ctags"
 
 # Silence login message on Shell start
 touch "$HOME"/.hushlogin
-
-# Copy powerlines
-for file in ./powerline-fonts/Meslo/*.otf; do
-  cp -f "$file" "$HOME/Library/Fonts/"
-done
 
 git config --global core.excludesfile "$(pwd)/git/.gitignore_global"
 git config --global include.path "$(pwd)/git/extra.gitconfig"
