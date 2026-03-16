@@ -1,12 +1,12 @@
-local application = require "hs.application"
-local window = require "hs.window"
-local hotkey = require "hs.hotkey"
-local alert = require "hs.alert"
-local battery = require "hs.battery"
-local keys = require "keys"
-local Keyboards = require "keyboards"
-local wifi_control = require "wifi_control"
-local bluetooth_control = require "bluetooth_control"
+local application = require("hs.application")
+local window = require("hs.window")
+local hotkey = require("hs.hotkey")
+local alert = require("hs.alert")
+local battery = require("hs.battery")
+local keys = require("keys")
+local Keyboards = require("keyboards")
+local wifi_control = require("wifi_control")
+local bluetooth_control = require("bluetooth_control")
 
 application.enableSpotlightForNameSearches(true)
 
@@ -52,12 +52,19 @@ keys.bindKeyFor("Status", function()
   charging = battery.isCharging() or battery.isCharged()
   timeRemaining = battery.timeRemaining()
   alert.show(
-  "Wi-Fi: "..wifi_control.status()..
-  "\nBluetooth: "..bluetooth_control.status()..
-  "\nBattery: "..battery.percentage().."% - "..
-  (charging and "Charging" or "Not charging")..
-  "\nTime remaining: "..((timeRemaining == -1 or timeRemaining == -2) and "?" or timeRemaining).." minutes"
-  , 5)
+    "Wi-Fi: "
+      .. wifi_control.status()
+      .. "\nBluetooth: "
+      .. bluetooth_control.status()
+      .. "\nBattery: "
+      .. battery.percentage()
+      .. "% - "
+      .. (charging and "Charging" or "Not charging")
+      .. "\nTime remaining: "
+      .. ((timeRemaining == -1 or timeRemaining == -2) and "?" or timeRemaining)
+      .. " minutes",
+    5
+  )
 end)
 -- Toggle WiFi on and off
 keys.bindKeyFor("WiFi", function()
@@ -102,7 +109,7 @@ end)
 function setDefaultOutputDevice(audioDevice, label)
   local status, _returnValue = pcall(_setDefaultOutputDevice, audioDevice, label)
   if status == false then
-    alert.show("Error switching to \"" .. audioDevice .. "\"")
+    alert.show('Error switching to "' .. audioDevice .. '"')
     return status
   end
 end

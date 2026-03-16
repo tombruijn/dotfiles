@@ -1,7 +1,7 @@
-local screen = require "hs.screen"
-local audiodevice = require "hs.audiodevice"
-local alert = require "hs.alert"
-local itunes = require "hs.itunes"
+local screen = require("hs.screen")
+local audiodevice = require("hs.audiodevice")
+local alert = require("hs.alert")
+local itunes = require("hs.itunes")
 
 -- Mute everything when a screen gets (dis)connected.
 watcher = screen.watcher.new(function()

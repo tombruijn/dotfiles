@@ -1,7 +1,6 @@
 local audiodevice = require("hs.audiodevice")
 local usb = require("hs.usb")
 local caffeinate = require("hs.caffeinate")
-local Keys = require("keys")
 local Keyboards = require("keyboards")
 local watcher = caffeinate.watcher
 local preferredMicrophone = "Elgato Wave:3"

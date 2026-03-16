@@ -1,8 +1,8 @@
-local hotkey = require "hs.hotkey"
-local window = require "hs.window"
-local screen = require "hs.screen"
-local alert = require "hs.alert"
-local keys = require "keys"
+local hotkey = require("hs.hotkey")
+local window = require("hs.window")
+local screen = require("hs.screen")
+local alert = require("hs.alert")
+local keys = require("keys")
 
 window.SHRINK_INCREMENTS = 20
 window.animationDuration = 0
@@ -10,13 +10,13 @@ window.animationDuration = 0
 local positions = {
   fullscreen = { x = 0.00, y = 0.00, w = 1.00, h = 1.00 },
 
-  right50    = { x = 0.50, y = 0.00, w = 0.50, h = 1.00 },
-  left50     = { x = 0.00, y = 0.00, w = 0.50, h = 1.00 },
-  right33    = { x = (1 / 3) * 2, y = 0.00, x2 = 1.00, h = 1.00 },
-  right66    = { x = (1 / 3) * 1, y = 0.00, x2 = 1.00, h = 1.00 },
-  left33     = { x = 0.00, y = 0.00, w = 1 / 3, h = 1.00 },
-  center25   = { x = 0.25, y = 0.25, w = 0.5, h = 0.5 },
-  bottomCenter50 = { x = 0.25, y = 0.50, w = 0.50, h = 0.50 }
+  right50 = { x = 0.50, y = 0.00, w = 0.50, h = 1.00 },
+  left50 = { x = 0.00, y = 0.00, w = 0.50, h = 1.00 },
+  right33 = { x = (1 / 3) * 2, y = 0.00, x2 = 1.00, h = 1.00 },
+  right66 = { x = (1 / 3) * 1, y = 0.00, x2 = 1.00, h = 1.00 },
+  left33 = { x = 0.00, y = 0.00, w = 1 / 3, h = 1.00 },
+  center25 = { x = 0.25, y = 0.25, w = 0.5, h = 0.5 },
+  bottomCenter50 = { x = 0.25, y = 0.50, w = 0.50, h = 0.50 },
 }
 
 function alertCannotManipulateWindow()

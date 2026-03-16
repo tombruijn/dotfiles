@@ -1,7 +1,7 @@
-local os = require "os"
-local usb = require "hs.usb"
-local alert = require "hs.alert"
-local Keys = require "keys"
+local os = require("os")
+local usb = require("hs.usb")
+local alert = require("hs.alert")
+local Keys = require("keys")
 
 Keyboards = {}
 
@@ -111,7 +111,7 @@ function Keyboards.connectKeymapp()
 
   if Keyboards.isAnyKeyboardAttached() then
     print("Connecting to first attached keyboard")
-    os.execute(kontrollPath().." connect-any")
+    os.execute(kontrollPath() .. " connect-any")
     hs.timer.doAfter(1, function()
       Keyboards.enableStatusLed()
     end)
@@ -121,7 +121,7 @@ function Keyboards.connectKeymapp()
 end
 
 function Keyboards.isAnyKeyboardAttached()
-  output = io.popen(kontrollPath().." list", "r")
+  output = io.popen(kontrollPath() .. " list", "r")
   result = output:read()
   if not result then
     return false
@@ -130,7 +130,7 @@ function Keyboards.isAnyKeyboardAttached()
 end
 
 function Keyboards.isKeymappConnected()
-  output = io.popen(kontrollPath().." status", "r")
+  output = io.popen(kontrollPath() .. " status", "r")
   for line in output:lines() do
     if line:find("Connected keyboard:") then
       return true
@@ -142,13 +142,13 @@ end
 function Keyboards.enableStatusLed()
   hs.timer.doEvery(10, function()
     -- Flash indicator status LED every 5 seconds
-    os.execute(kontrollPath().." set-status-led --sustain 5000 --led 1")
+    os.execute(kontrollPath() .. " set-status-led --sustain 5000 --led 1")
   end)
 end
 
 function kontrollPath()
   home = os.getenv("HOME")
-  return home.."/.bin/kontroll"
+  return home .. "/.bin/kontroll"
 end
 
 return Keyboards

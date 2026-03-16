@@ -1,4 +1,4 @@
-local alert = require "hs.alert"
+local alert = require("hs.alert")
 
 WiFiControl = {}
 
