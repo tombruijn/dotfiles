@@ -1,3 +1,4 @@
+local alert = require("hs.alert")
 local audiodevice = require("hs.audiodevice")
 local usb = require("hs.usb")
 local caffeinate = require("hs.caffeinate")
@@ -5,15 +6,44 @@ local Keyboards = require("keyboards")
 local watcher = caffeinate.watcher
 local preferredMicrophone = "Elgato Wave:3"
 
+local function ensureCorrectMicrophone()
+  local defaultInputDevice = audiodevice.defaultInputDevice()
+  if defaultInputDevice:name() == preferredMicrophone then
+    return
+  end
+
+  local mic = audiodevice.findInputByName(preferredMicrophone)
+  if mic then
+    mic:setDefaultInputDevice()
+    alert.show("Switched to microphone: " .. preferredMicrophone)
+  end
+end
+
+local function registerAudioListener()
+  hs.audiodevice.watcher.setCallback(function(event)
+    -- When the a new audio device connects, ensure the preferred microphone
+    -- is the default microphone, and connecting AirPods doesn't 'steal' the
+    -- default microphone setting.
+    if not (event == "dIn ") then
+      return
+    end
+
+    hs.timer.doAfter(0.5, function()
+      ensureCorrectMicrophone()
+    end)
+  end)
+  hs.audiodevice.watcher.start()
+end
+
+ensureCorrectMicrophone()
+registerAudioListener()
+
 local usbWatcher = usb.watcher.new(function(event)
   if event.eventType == "added" and event.productName == preferredMicrophone then
-    local audioInputDevices = audiodevice.allDevices()
-    for i = 1, #audioInputDevices do
-      local device = audioInputDevices[i]
-      if device:name() == preferredMicrophone then
-        device:setDefaultInputDevice()
-      end
-    end
+    -- When the preferred microphone connects, make it the default microphone
+    hs.timer.doAfter(0.5, function()
+      ensureCorrectMicrophone()
+    end)
   end
 
   if Keyboards.isErgodoxKeyboard(event.productName) then
