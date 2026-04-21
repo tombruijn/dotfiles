@@ -40,4 +40,5 @@ tags.temp
 /tmp/clippy_local
 /**/tmp/clippy_local
 /**/tmp/rust_analyzer_target
-.claude
+tmp/rust_analyzer_target
+.claude/settings.local.json
