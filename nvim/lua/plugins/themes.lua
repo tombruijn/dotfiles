@@ -18,7 +18,7 @@ return {
           if current_theme == "night" then
             colors.bg = "#000000"
             colors.bg_dark = zen_mode and "#000000" or "#1E1E1E"
-            colors.comment = "#6B7280" -- Lighter gray for comments
+            colors.comment = "#858994" -- Lighter gray for comments
           else
             colors.bg = "#f1f1f1"
             colors.bg_dark = zen_mode and "#f1f1f1" or "#e3e3e3"
