@@ -61,7 +61,7 @@ Keys = {
     ["Keynote"] = { { { "ctrl" }, "8" }, { hyper, "U" } },
     ["Mail"] = { { { "ctrl" }, "7" }, { hyper, "Z" } },
     ["Fork"] = { nil, { hyper, "H" } },
-    ["Libreoffice"] = { nil, { hyper, "O" } },
+    ["Libreoffice"] = { { { "ctrl" }, "9" }, { hyper, "O" } },
   },
 }
 
