@@ -60,18 +60,18 @@ color cursor white color235 bold
 color status green default
 
 color "diff --" blue default
-color "--- " black default bold
-color "+++ " black default bold
+color "--- " color8 default bold
+color "+++ " color8 default bold
 color "@@" yellow default
-color "index " black default bold
+color "index " color8 default bold
 color "diff-tree " blue default
-color "Author: " black default bold
-color "Commit: " black default bold
-color "AuthorDate: " black default bold
-color "CommitDate: " black default bold
-color "TaggerDate: " black default bold
-color "Refs: " black default bold
-color "commit " black default bold
+color "Author: " color8 default bold
+color "Commit: " color8 default bold
+color "AuthorDate: " color8 default bold
+color "CommitDate: " color8 default bold
+color "TaggerDate: " color8 default bold
+color "Refs: " color8 default bold
+color "commit " color8 default bold
 color "author " green default
 
 color title-blur white color25 bold
