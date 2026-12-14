@@ -133,3 +133,11 @@ set_keymap("n", "co", "<cmd>copen<cr>", { desc = "Open quicklist" })
 set_keymap("n", "cq", "<cmd>cclose<cr>", { desc = "Close quicklist" })
 set_keymap("n", "[q", "<cmd>cprev<cr>", { desc = "Previous quicklist entry" })
 set_keymap("n", "]q", "<cmd>cnext<cr>", { desc = "Next quicklist entry" })
+
+-- Diagnostics: like ]d and [d, but skip hints
+set_keymap("n", "]w", function()
+  vim.diagnostic.jump({ count = 1, severity = { min = vim.diagnostic.severity.WARN } })
+end, { desc = "Next warning/error" })
+set_keymap("n", "[w", function()
+  vim.diagnostic.jump({ count = -1, severity = { min = vim.diagnostic.severity.WARN } })
+end, { desc = "Previous warning/error" })
