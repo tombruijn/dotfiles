@@ -27,6 +27,8 @@ return {
         end,
         on_highlights = function(hl, c)
           hl["@markup.raw.markdown_inline"] = { bg = "NONE", fg = c.green2 }
+          -- Don't dim inactive code, like `cfg(target_os = "linux")` code on macOS
+          hl.DiagnosticUnnecessary = {}
         end,
       })
 

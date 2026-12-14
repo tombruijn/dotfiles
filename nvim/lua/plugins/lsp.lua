@@ -1,3 +1,17 @@
+-- Don't underline diagnostics tagged as unnecessary, like inactive
+-- `cfg(target_os = "linux")` code on macOS. They still show in the sign
+-- column and virtual lines.
+local underline_handler = vim.diagnostic.handlers.underline
+vim.diagnostic.handlers.underline = {
+  show = function(namespace, bufnr, diagnostics, opts)
+    local filtered = vim.tbl_filter(function(d)
+      return not (d._tags and d._tags.unnecessary)
+    end, diagnostics)
+    underline_handler.show(namespace, bufnr, filtered, opts)
+  end,
+  hide = underline_handler.hide,
+}
+
 -- Configure diagnostics once globally
 local diagnostics_configured = false
 
